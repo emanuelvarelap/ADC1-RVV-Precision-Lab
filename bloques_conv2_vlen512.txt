@@ -1,0 +1,17 @@
+
+=== Referencia escalar: conv2 ===
+capa=conv2 modo=scalar GEMM=(32x288)@(288x64) MAC=589824
+checksum=0.292193268993287 error_max=0.000000000000000e+00 rmse=0.000000000000000e+00
+diferencias_exactas=0/2048 fuera_tolerancia=0 no_finitos=0
+
+=== RVV basic: conv2, VLEN=512 ===
+capa=conv2 modo=basic GEMM=(32x288)@(288x64) MAC=589824
+checksum=0.292193268993287 error_max=0.000000000000000e+00 rmse=0.000000000000000e+00
+diferencias_exactas=0/2048 fuera_tolerancia=0 no_finitos=0
+
+=== RVV optimized: conv2, VLEN=512 ===
+capa=conv2 modo=optimized GEMM=(32x288)@(288x64) MAC=589824
+checksum=0.292193268993287 error_max=0.000000000000000e+00 rmse=0.000000000000000e+00
+diferencias_exactas=0/2048 fuera_tolerancia=0 no_finitos=0
+
+Pruebas funcionales completadas. Los tiempos de QEMU NO son speedups de hardware real.

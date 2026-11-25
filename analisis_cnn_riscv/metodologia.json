@@ -1,0 +1,24 @@
+{
+  "fuente_codigo": "/home/emanuelv/Documentos/ADC1_RVV_precision_lab/entrenamiento_cnn_compleja.py",
+  "sha256_codigo": "24580fbb5c196d669b1018210a10bab121c8ac7b0055274517ebbac1cd466e20",
+  "modelo": "CNNCompleja(FP32)",
+  "input_shape": [
+    1,
+    1,
+    28,
+    28
+  ],
+  "batch_para_gemm": 128,
+  "parametros_totales": 458570,
+  "mac_forward_por_imagen": 22304512,
+  "mac_forward_por_lote": 2854977536,
+  "mac_conv2_y_conv3_porcentaje": 97.1823,
+  "notas": [
+    "Cuentas analiticas de MAC, no mediciones de ciclos ni tiempos.",
+    "Se considera 1 multiplicacion-acumulacion (MAC) por termino de producto.",
+    "No incluye ReLU, pooling, cuantizacion simulada, softmax, perdidas, sesgos ni optimizador.",
+    "Las GEMM de convolucion son mapeos conceptuales im2col; el kernel real de PyTorch puede usar otro algoritmo.",
+    "Los gradientes de convolucion necesitan reordenamiento/suma adicional (col2im).",
+    "No se entreno ni se cargo dataset ni se midio RISC-V con este script."
+  ]
+}

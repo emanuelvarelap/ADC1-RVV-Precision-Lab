@@ -1,0 +1,16 @@
+semilla,modo,primera_epoca_80pct,primera_epoca_85pct,primera_epoca_88pct
+7,FP16_sim,2,3,5
+7,FP32,2,3,5
+7,INT8_QAT_sim,2,3,5
+42,FP16_sim,2,4,7
+42,FP32,2,4,7
+42,INT8_QAT_sim,2,4,7
+99,FP16_sim,2,3,6
+99,FP32,2,3,6
+99,INT8_QAT_sim,1,2,5
+123,FP16_sim,1,2,6
+123,FP32,1,2,6
+123,INT8_QAT_sim,1,2,6
+2026,FP16_sim,2,2,5
+2026,FP32,2,2,5
+2026,INT8_QAT_sim,2,2,5

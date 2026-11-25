@@ -1,0 +1,4 @@
+modo,repeticiones,exactitud_media,desviacion_estandar,bytes_pesos_nominales
+FP32,5,0.8828,0.0045191,1834280
+FP16_sim,5,0.88093333,0.00306775,917140
+INT8_QAT_sim,5,0.8802,0.00297769,458570

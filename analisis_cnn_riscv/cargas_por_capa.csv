@@ -1,0 +1,6 @@
+capa,tipo,entrada_batch1,salida_batch1,kernel,mac_por_imagen_forward,mac_lote_forward,parametros,porcentaje_mac_forward
+conv1,convolucion,1x1x28x28,1x32x28x28,3x3,225792,28901376,320,1.0123
+conv2,convolucion,1x32x28x28,1x64x28x28,3x3,14450688,1849688064,18496,64.7882
+conv3,convolucion,1x64x14x14,1x64x14x14,3x3,7225344,924844032,36928,32.3941
+fc1,densa,1x3136,1x128,-,401408,51380224,401536,1.7997
+fc2,densa,1x128,1x10,-,1280,163840,1290,0.0057

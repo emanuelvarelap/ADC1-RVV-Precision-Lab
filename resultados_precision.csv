@@ -1,0 +1,4 @@
+precision,test_samples,accuracy,agreement_vs_FP32,weight_count,weight_bytes_nominal,weight_kib_nominal,max_abs_logit_error_vs_FP32
+FP32,450,0.957778,1.0,4736,18944,18.5,0.0
+FP16,450,0.957778,1.0,4736,9472,9.25,0.106575
+INT8,450,0.955556,0.993333,4736,4736,4.625,1.464283

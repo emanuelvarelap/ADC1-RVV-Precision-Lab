@@ -1,0 +1,16 @@
+capa,fase,M,K,N,MAC_GEMM,interpretacion
+conv1,forward,100352,9,32,28901376,im2col conceptual; las transformaciones y col2im no estan incluidas
+conv1,gradiente_pesos_dW,9,100352,32,28901376,Formulacion conceptual dW=X^T*dY; excluye otras operaciones
+conv1,gradiente_entradas_dX,100352,32,9,28901376,Formulacion conceptual dX=dY*W^T; conv requiere col2im
+conv2,forward,100352,288,64,1849688064,im2col conceptual; las transformaciones y col2im no estan incluidas
+conv2,gradiente_pesos_dW,288,100352,64,1849688064,Formulacion conceptual dW=X^T*dY; excluye otras operaciones
+conv2,gradiente_entradas_dX,100352,64,288,1849688064,Formulacion conceptual dX=dY*W^T; conv requiere col2im
+conv3,forward,25088,576,64,924844032,im2col conceptual; las transformaciones y col2im no estan incluidas
+conv3,gradiente_pesos_dW,576,25088,64,924844032,Formulacion conceptual dW=X^T*dY; excluye otras operaciones
+conv3,gradiente_entradas_dX,25088,64,576,924844032,Formulacion conceptual dX=dY*W^T; conv requiere col2im
+fc1,forward,128,3136,128,51380224,GEMM directo
+fc1,gradiente_pesos_dW,3136,128,128,51380224,Formulacion conceptual dW=X^T*dY; excluye otras operaciones
+fc1,gradiente_entradas_dX,128,128,3136,51380224,Formulacion conceptual dX=dY*W^T; conv requiere col2im
+fc2,forward,128,128,10,163840,GEMM directo
+fc2,gradiente_pesos_dW,128,128,10,163840,Formulacion conceptual dW=X^T*dY; excluye otras operaciones
+fc2,gradiente_entradas_dX,128,10,128,163840,Formulacion conceptual dX=dY*W^T; conv requiere col2im

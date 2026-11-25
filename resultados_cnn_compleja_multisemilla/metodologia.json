@@ -1,0 +1,23 @@
+{
+  "dataset": "Fashion-MNIST 28x28 (descarga de torchvision)",
+  "arquitectura": "Conv(1,32,3) -> Conv(32,64,3) -> MaxPool -> Conv(64,64,3) -> MaxPool -> Dense(3136,128) -> Dense(128,10)",
+  "parametros": 458570,
+  "semillas": [
+    42,
+    7,
+    99,
+    123,
+    2026
+  ],
+  "seed_particiones": 42,
+  "epocas": 8,
+  "batch": 128,
+  "lr": 0.001,
+  "muestras": {
+    "train": 12000,
+    "val": 3000,
+    "test": 3000
+  },
+  "torch": "2.15.0+cpu",
+  "aviso": "FP16 e INT8 son precisiones simuladas solo en forward por STE; pesos maestros y gradientes FP32. No mide velocidad RISC-V ni consumo de memoria real durante entrenamiento."
+}

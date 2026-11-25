@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.pt
+*.pth
+gemm_bloques_scalar
+gemm_bloques_rvv
+matmul_rvv_optimized
+.DS_Store
+matmul_rvv
+matmul_scalar
+datos_fashion_mnist/
