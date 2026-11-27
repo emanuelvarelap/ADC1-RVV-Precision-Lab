@@ -1,77 +1,126 @@
-# ADC1: Experimento de precisión y RVV sin hardware adicional
 
-## Objetivo
+# ADC1 - RISC-V Vectorial y Aprendizaje de IA
 
-Investigar la influencia de la precisión numérica sobre almacenamiento y
-exactitud de una clasificación de imágenes; comprobar por separado que
-instrucciones RVV pueden ejecutar GEMM en QEMU con diferentes VLEN.
+Investigación experimental sobre la influencia del procesamiento vectorial RISC-V (RVV) y la precisión numérica en la eficiencia computacional y el aprendizaje de redes neuronales.
 
-**No es aún una comparación de velocidad arquitectónica rigurosa.**
+**Curso:** Arquitectura de Computadores I
+**Entorno de simulación:** CachyOS, Python, PyTorch y QEMU
+**Plataforma de validación física:** Sipeed Tang Nano 9K (Gowin FPGA)
 
-## Preparación en CachyOS / Arch
+## 1. Objetivo
+
+Estudiar cómo la precisión numérica (FP32, FP16 e INT8) y el procesamiento vectorial RISC-V influyen en:
+
+- La exactitud y convergencia de una CNN.
+- El costo de las multiplicaciones matriciales.
+- La cantidad de instrucciones escalares y vectoriales.
+- Los recursos y ciclos requeridos por una implementación física.
+
+La investigación distingue entre resultados simulados, conteos de instrucciones y mediciones de hardware.
+
+## 2. Estado actual
+
+### Entrenamiento de inteligencia artificial
+
+Se entrenó una CNN sobre Fashion-MNIST utilizando cinco semillas y tres configuraciones de precisión.
+
+| Configuración | Exactitud promedio en prueba |
+|---|---:|
+| FP32 | 88.280 % |
+| FP16 simulada | 88.093 % |
+| INT8 QAT simulada | 88.020 % |
+
+Las configuraciones FP16 e INT8 representan simulaciones de precisión, no entrenamiento nativo en hardware RISC-V.
+
+### Procesamiento RISC-V
+
+Se implementaron tres modalidades de multiplicación matricial:
+
+1. RISC-V escalar.
+2. RVV básica.
+3. RVV optimizada mediante reutilización de registros.
+
+Se evaluaron bloques representativos de Conv2 y Conv3 de la CNN.
+
+| Implementación | Conv2: instrucciones | Conv3: instrucciones |
+|---|---:|---:|
+| Escalar | 9 031 618 | 17 833 129 |
+| RVV optimizada, VLEN 128 | 5 724 977 | 11 217 920 |
+| RVV optimizada, VLEN 256 | 5 279 177 | 10 329 752 |
+| RVV optimizada, VLEN 512 | 5 056 282 | 9 885 673 |
+
+Todas las pruebas funcionales de estos bloques reportaron error máximo y RMSE iguales a cero respecto a la referencia escalar.
+
+**Importante:** los conteos de QEMU incluyen instrucciones de inicialización y bibliotecas. No representan ciclos, consumo energético ni velocidad real del procesador.
+
+## 3. Organización del equipo
+
+### Simulaciones - CachyOS
+
+Responsabilidades:
+
+- Continuar los experimentos con QEMU.
+- Analizar el impacto de VLEN.
+- Estudiar FP32, FP16 e INT8.
+- Evaluar operaciones de retropropagación.
+- Analizar convergencia y exactitud de la CNN.
+
+Los scripts originales permanecen en la raíz del repositorio.
+
+### Validación física - Windows
+
+Plataforma definitiva: Tang Nano 9K.
+
+Líneas de investigación:
+
+- Configuración de Gowin EDA.
+- Estudio de núcleos RISC-V compatibles.
+- Revisión de trabajos anteriores del Taller de Diseño Digital.
+- Evaluación de operaciones matriciales en FPGA.
+- Posibles métodos para medir ciclos y utilización de recursos.
+- Estudio de la viabilidad de aceleración INT8 o vectorial.
+
+**No se ha seleccionado ni implementado todavía una arquitectura de aceleración física.**
+
+Vivado corresponde al entorno Xilinx y no implementa directamente diseños para la FPGA Gowin de la Tang Nano 9K.
+
+## 4. Documentación
+
+- [Estado actual de los experimentos](docs/ESTADO_ACTUAL.md)
+- [Coordinación del equipo](docs/COORDINACION.md)
+- [Contrato experimental provisional](docs/CONTRATO_EXPERIMENTAL_BORRADOR.md)
+- [Herramientas e investigación de la Tang Nano 9K](hardware/tang_nano_9k/README.md)
+- [Bitácora de hardware](hardware/tang_nano_9k/BITACORA.md)
+- [Continuación de las simulaciones](simulaciones/README.md)
+
+## 5. Reproducción de pruebas en QEMU
+
+Para validar Conv2 y Conv3 con VLEN de 256 bits:
 
 ```bash
-sudo pacman -S --needed python python-pip qemu-user riscv64-linux-gnu-gcc riscv64-linux-gnu-glibc riscv64-linux-gnu-binutils
-python -m venv --system-site-packages .venv
-source .venv/bin/activate
-python -m pip install numpy scikit-learn
+bash probar_bloques_cnn.sh conv2 256
+bash probar_bloques_cnn.sh conv3 256
 ```
 
-Si la creación del venv o instalación de paquetes está condicionada por la
-configuración del sistema, se puede usar un venv sin `--system-site-packages`.
+Para experimentar con VLEN, se pueden utilizar 128, 256 o 512 bits como segundo argumento.
 
-## Experimento A: exactitud vs almacenamiento
+La instrumentación dinámica se realiza mediante el complemento `contador_qemu_rvv_v2.c`, que debe compilarse para el sistema anfitrión.
 
-```bash
-python precision_digits.py
-```
+## 6. Próximas investigaciones
 
-Genera `resultados_precision.csv` con exactitud sobre el conjunto Digits de
-scikit-learn (dígitos manuscritos 8x8), acuerdo con FP32 y memoria nominal
-ocupada por los pesos. La red es una MLP pequeña para comenzar de forma
-reproducible con una clasificación real, no una CNN. En una siguiente etapa
-se puede sustituir por una CNN con un framework especializado.
+1. Operaciones matriciales asociadas a la retropropagación.
+2. Separación de los conteos exclusivos de cada kernel.
+3. Estudio de FP16 e INT8 ejecutados en RISC-V.
+4. Evaluación de ciclos mediante simulación microarquitectónica.
+5. Investigación de viabilidad y posterior validación en Tang Nano 9K.
+6. Integración de resultados en el paper IEEE.
 
-**Control:** mantiene idéntico conjunto de datos, entrenamiento y pesos para
-las tres inferencias. FP16 redondea pesos/activaciones, INT8 aplica
-cuantización simétrica por tensor, acumulación INT32 y posterior desescalado.
-Los tamaños INT8 no contabilizan escalas/offset ni los acumuladores.
+## 7. Limitaciones
 
-**NO usar su tiempo CPU como velocidad RISC-V**: la implementación de
-NumPy, el hardware anfitrión y las conversiones condicionan el tiempo.
+La reducción de instrucciones no implica una reducción proporcional del tiempo de ejecución.
 
-## Experimento B: RISC-V escalar vs RVV funcional
+Una implementación de aceleración matricial propia no constituye automáticamente una implementación de RVV estándar.
 
-```bash
-bash run_qemu.sh
-```
+La convergencia y exactitud de la CNN se evaluaron en un entorno diferente del utilizado para las pruebas de instrucciones RISC-V.
 
-Se compila la misma multiplicación matricial 64x64 en dos versiones RISC-V:
-- Escalar: arquitectura rv64gc, autovectorización deshabilitada.
-- Vectorial: rv64gcv, instrucciones RVV explícitas (intrinsics).
-
-Se comprueba el resultado frente a implementación escalar y se repite
-RVV con `VLEN=128`, `256` y `512`. `objdump` permite verificar que existen
-instrucciones vectoriales en el binario.
-
-**ATENCIÓN:** no reportar tiempo de QEMU como speedup del procesador RISC-V,
-ni número de elementos por registro como operaciones por ciclo. QEMU es
-principalmente un emulador funcional; usar simulador microarquitectónico
-bien configurado o hardware RISC-V para obtener ciclos representativos.
-
-## Registros para el paper
-
-Documentar versión de Python, NumPy, scikit-learn, QEMU y GCC; semilla;
-conjunto de datos; arquitectura del modelo; formatos de cuantización;
-porcentaje de acierto; comparación con FP32; tamaño de pesos; VLEN;
-ensamblador y comprobación de igualdad de resultados.
-
-## Próximos experimentos
-
-1. Sustituir la MLP por una CNN pequeña y cuantizar pesos + activaciones.
-2. Compilar kernels RISC-V FP32, FP16 (si `Zvfh` está soportado) e INT8;
-   validar intrinsics vectoriales y conteos de instrucción.
-3. Medir ciclos y memoria en gem5 bajo configuraciones fijas; documentar
-   limitaciones del modelo antes de hacer afirmaciones de rendimiento.
-4. Comparar el error de clasificación y la aceleración por capa además de
-   cualquier métrica global.
+La validación física continúa pendiente.
