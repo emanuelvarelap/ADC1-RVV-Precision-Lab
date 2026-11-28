@@ -34,3 +34,11 @@ datos_fashion_mnist/
 /resultados/backprop/**/*.bin
 /resultados/backprop/**/*.npz
 /resultados/logs/
+
+# Resultados historicos locales no versionados
+/resultados/cnn_compleja/
+/resultados/entrenamiento/
+/resultados/entrenamiento_seed42/
+/resultados/evidencias/
+/resultados/gradientes_prueba/
+/resultados/multisemilla/

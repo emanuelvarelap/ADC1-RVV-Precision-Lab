@@ -1,0 +1,20 @@
+[contador] plugin QEMU cargado; esperando ejecucion...
+=== GEMM INT8 RISC-V ESCALAR ===
+GEMM=(288x32)@(32x64)
+MAC=589824
+Escalas: A=0.00172799791 B=0.0013013772
+checksum_INT32=1762154
+diferencias_INT32=0/18432
+error_max_vs_FP32=7.612491027e-04
+error_rel_L2_vs_FP32=1.253973%
+
+=== CONTEO DINAMICO QEMU ===
+Instrucciones invitadas totales: 6607500
+RVV vsetvl*:                 0
+RVV vle32.v:                0
+RVV vse32.v:                0
+RVV vfmacc.*:               0
+Eventos lectura memoria:   1273395
+Eventos escritura memoria: 608624
+Incluye arranque/bibliotecas. No equivale a ciclos ni trafico DRAM.
+============================

@@ -1,0 +1,15 @@
+[contador] plugin QEMU cargado; esperando ejecucion...
+modo=optimized GEMM=(32x64)@(64x576) MAC=1179648
+checksum=-1.535514996514848 error_max_vs_numpy=2.607703208923340e-08 rmse_vs_numpy=3.218779265902857e-09
+diferencias_exactas_vs_numpy=15150/18432 fuera_tolerancia=0 no_finitos=0
+
+=== CONTEO DINAMICO QEMU ===
+Instrucciones invitadas totales: 1772293
+RVV vsetvl*:                 3082
+RVV vle32.v:                149760
+RVV vse32.v:                2304
+RVV vfmacc.*:               147456
+Eventos lectura memoria:   1436053
+Eventos escritura memoria: 113446
+Incluye arranque/bibliotecas. No equivale a ciclos ni trafico DRAM.
+============================

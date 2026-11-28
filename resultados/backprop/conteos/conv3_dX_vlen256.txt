@@ -1,0 +1,18 @@
+
+=== Referencia escalar: conv3 / grad_activaciones_dX ===
+modo=scalar GEMM=(32x64)@(64x576) MAC=1179648
+checksum=-1.535514996514848 error_max_vs_numpy=2.607703208923340e-08 rmse_vs_numpy=3.218779265902857e-09
+diferencias_exactas_vs_numpy=15150/18432 fuera_tolerancia=0 no_finitos=0
+
+=== RVV basic: conv3 / grad_activaciones_dX, VLEN=256 ===
+modo=basic GEMM=(32x64)@(64x576) MAC=1179648
+checksum=-1.535514996514848 error_max_vs_numpy=2.607703208923340e-08 rmse_vs_numpy=3.218779265902857e-09
+diferencias_exactas_vs_numpy=15150/18432 fuera_tolerancia=0 no_finitos=0
+
+=== RVV optimized: conv3 / grad_activaciones_dX, VLEN=256 ===
+modo=optimized GEMM=(32x64)@(64x576) MAC=1179648
+checksum=-1.535514996514848 error_max_vs_numpy=2.607703208923340e-08 rmse_vs_numpy=3.218779265902857e-09
+diferencias_exactas_vs_numpy=15150/18432 fuera_tolerancia=0 no_finitos=0
+
+NOTA: diferencias exactas frente a NumPy pueden no ser cero por el orden FP32.
+Estos son tests funcionales; NO son mediciones de ciclos ni speedup real.
