@@ -1,0 +1,38 @@
+[contador v3] Plugin QEMU cargado.
+=== GEMM INT8 RISC-V ESCALAR ===
+GEMM=(576x392)@(392x64)
+MAC=14450688
+Escalas: A=0.004603412 B=6.60182341e-05
+checksum_INT32=-18518047
+diferencias_INT32=0/36864
+error_max_vs_FP32=2.622148022e-04
+error_rel_L2_vs_FP32=1.740313%
+
+=== CONTEO DINAMICO QEMU V3 ===
+Instrucciones invitadas totales: 147604065
+
+CONFIGURACION VECTORIAL
+RVV vsetvl*:     0
+
+CARGAS VECTORIALES
+RVV vle8.v:      0
+RVV vle16.v:     0
+RVV vle32.v:     0
+
+ESCRITURAS VECTORIALES
+RVV vse8.v:      0
+RVV vse16.v:     0
+RVV vse32.v:     0
+
+ARITMETICA VECTORIAL
+RVV vsext.*:     0
+RVV vwmacc.*:    0
+RVV vfmacc.*:    0
+
+EVENTOS DE MEMORIA
+Lecturas:        29267252
+Escrituras:      14478957
+
+Incluye arranque, bibliotecas y validacion.
+No equivale a ciclos ni trafico DRAM.
+================================

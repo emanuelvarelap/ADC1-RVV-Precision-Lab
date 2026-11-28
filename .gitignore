@@ -12,3 +12,55 @@ matmul_rvv_optimized
 matmul_rvv
 matmul_scalar
 datos_fashion_mnist/
+
+# Ejecutables RISC-V generados
+/gemm_backprop_scalar
+/gemm_backprop_rvv
+/gemm_backprop_int8_scalar
+/gemm_backprop_int8_rvv
+/gemm_backprop_scalar_aislado
+/gemm_backprop_rvv_aislado
+/gemm_backprop_int8_scalar_aislado
+/gemm_backprop_int8_rvv_aislado
+
+# Matrices binarias regenerables de retropropagacion
+/resultados_backprop/**/*.bin
+
+# Archivos temporales de Python
+.pytest_cache/
+.ruff_cache/
+
+# Datos regenerables de la estructura organizada
+/resultados/backprop/**/*.bin
+/resultados/backprop/**/*.npz
+/resultados/logs/
+
+# Resultados historicos locales no versionados
+/resultados/cnn_compleja/
+/resultados/entrenamiento/
+/resultados/entrenamiento_seed42/
+/resultados/evidencias/
+/resultados/gradientes_prueba/
+/resultados/multisemilla/
+
+# Herramientas internas de organizacion
+/scripts/organizar_rvv.py
+/scripts/preparar_guias_rvv_tang9k.py
+
+# Documentos internos e historicos
+/docs/README_TECNICO_ANTERIOR.md
+/docs/COORDINACION.md
+/docs/ESTADO_ACTUAL.md
+/docs/CONTRATO_EXPERIMENTAL_BORRADOR.md
+
+# Registros historicos de QEMU
+/resultados/riscv_legacy/
+/resultados/backprop/conteos/*.txt
+
+# Evidencias principales que si versionamos
+!/resultados/backprop/conteos/kernel_fp32_scalar.txt
+!/resultados/backprop/conteos/kernel_fp32_rvv.txt
+!/resultados/backprop/conteos/kernel_int8_scalar.txt
+!/resultados/backprop/conteos/kernel_int8_rvv.txt
+!/resultados/backprop/conteos/cnn_real_conv3_dW_int8_scalar.txt
+!/resultados/backprop/conteos/cnn_real_conv3_dW_int8_rvv256.txt
