@@ -23,7 +23,7 @@ from torch.utils.data import DataLoader, TensorDataset
 from sklearn.model_selection import train_test_split
 
 MODES = ("FP32", "FP16_sim", "INT8_QAT_sim")
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def fake_precision(x: torch.Tensor, mode: str) -> torch.Tensor:
@@ -192,7 +192,7 @@ def main():
     parser.add_argument("--train-count", type=int, default=12000)
     parser.add_argument("--val-count", type=int, default=3000)
     parser.add_argument("--test-count", type=int, default=3000)
-    parser.add_argument("--output", type=Path, default=ROOT / "resultados_cnn_compleja")
+    parser.add_argument("--output", type=Path, default=ROOT / "resultados/cnn_compleja")
     parser.add_argument("--smoke-test", action="store_true")
     args = parser.parse_args()
     torch.set_num_threads(min(4, os.cpu_count() or 2))

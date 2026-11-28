@@ -1,0 +1,7 @@
+operacion,M,K,N,MAC,error_rel_L2,archivo
+conv2_forward,1568,288,64,28901376,0.00843328020851242,resultados/backprop/cnn_real_int8/conv2_forward_int8.bin
+conv2_grad_pesos_dW,288,1568,64,28901376,0.01397527862707763,resultados/backprop/cnn_real_int8/conv2_grad_pesos_dW_int8.bin
+conv2_grad_activaciones_dX,1568,64,288,28901376,0.010564093380624823,resultados/backprop/cnn_real_int8/conv2_grad_activaciones_dX_int8.bin
+conv3_forward,392,576,64,14450688,0.0051210555409904055,resultados/backprop/cnn_real_int8/conv3_forward_int8.bin
+conv3_grad_pesos_dW,576,392,64,14450688,0.017403127390023164,resultados/backprop/cnn_real_int8/conv3_grad_pesos_dW_int8.bin
+conv3_grad_activaciones_dX,392,64,576,14450688,0.009005864463921402,resultados/backprop/cnn_real_int8/conv3_grad_activaciones_dX_int8.bin

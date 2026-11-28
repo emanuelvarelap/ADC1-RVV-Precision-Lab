@@ -5,14 +5,14 @@ Uso (desde la carpeta ADC1_RVV_precision_lab):
     python analizar_curvas_cnn.py
 
 Entradas (creadas por entrenamiento_cnn_compleja.py):
-    resultados_cnn_compleja_multisemilla/curvas_por_semilla.csv
-    resultados_cnn_compleja_multisemilla/resumen_por_semilla.csv
+    resultados/cnn_compleja_multisemilla/curvas_por_semilla.csv
+    resultados/cnn_compleja_multisemilla/resumen_por_semilla.csv
 
 Salidas:
-    analisis_cnn_compleja/curvas_promedio.csv
-    analisis_cnn_compleja/diferencias_pareadas.csv
-    analisis_cnn_compleja/convergencia_por_semilla.csv
-    analisis_cnn_compleja/reporte_analisis.md
+    resultados/analisis/cnn_compleja/curvas_promedio.csv
+    resultados/analisis/cnn_compleja/diferencias_pareadas.csv
+    resultados/analisis/cnn_compleja/convergencia_por_semilla.csv
+    resultados/analisis/cnn_compleja/reporte_analisis.md
 """
 from __future__ import annotations
 
@@ -21,9 +21,9 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import mean, stdev
 
-BASE = Path(__file__).resolve().parent
-ENTRADA = BASE / "resultados_cnn_compleja_multisemilla"
-SALIDA = BASE / "analisis_cnn_compleja"
+BASE = Path(__file__).resolve().parents[1]
+ENTRADA = BASE / "resultados/cnn_compleja_multisemilla"
+SALIDA = BASE / "resultados/analisis/cnn_compleja"
 MODOS = ("FP32", "FP16_sim", "INT8_QAT_sim")
 UMBRALES = (0.80, 0.85, 0.88)
 

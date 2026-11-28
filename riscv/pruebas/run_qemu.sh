@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 echo 'Compilando dos versiones RISC-V...'
-riscv64-linux-gnu-gcc -O2 -static -march=rv64gc -mabi=lp64d -fno-tree-vectorize matmul_riscv.c -o matmul_scalar -lm
-riscv64-linux-gnu-gcc -O2 -static -march=rv64gcv -mabi=lp64d -DUSE_RVV matmul_riscv.c -o matmul_rvv -lm
+riscv64-linux-gnu-gcc -O2 -static -march=rv64gc -mabi=lp64d -fno-tree-vectorize riscv/kernels/matmul_riscv.c -o matmul_scalar -lm
+riscv64-linux-gnu-gcc -O2 -static -march=rv64gcv -mabi=lp64d -DUSE_RVV riscv/kernels/matmul_riscv.c -o matmul_rvv -lm
 echo 'Control escalar:'
 qemu-riscv64 -cpu rv64 ./matmul_scalar
 echo 'Control RVV con diferentes longitudes de registro:'

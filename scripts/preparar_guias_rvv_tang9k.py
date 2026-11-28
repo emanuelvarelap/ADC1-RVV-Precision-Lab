@@ -6,8 +6,8 @@ from pathlib import Path
 import sys
 
 root = Path.cwd()
-if not (root / 'gemm_bloques_cnn.c').is_file():
-    sys.exit('ERROR: ejecuta el script dentro de ADC1_RVV_precision_lab (falta gemm_bloques_cnn.c).')
+if not (root / 'riscv/kernels/gemm_bloques_cnn.c').is_file():
+    sys.exit('ERROR: ejecuta el script dentro de ADC1_RVV_precision_lab (falta riscv/kernels/gemm_bloques_cnn.c).')
 
 files = {
 'docs/ESTADO_ACTUAL.md': r'''# Estado de la investigación — RISC-V, RVV y aprendizaje de IA
@@ -49,7 +49,7 @@ Comparación escalar → RVV optimizada VLEN 512: reducción del conteo total de
 
 ### Fuentes experimentales locales
 
-- Kernels y pruebas: `gemm_bloques_cnn.c`, `probar_bloques_cnn.sh`, `matmul_riscv.c`, `matmul_riscv_optimized.c`.
+- Kernels y pruebas: `riscv/kernels/gemm_bloques_cnn.c`, `probar_bloques_cnn.sh`, `matmul_riscv.c`, `matmul_riscv_optimized.c`.
 - Instrumentación: `contador_qemu_rvv_v2.c`, `conteo_*.txt`.
 - Entrenamiento: `entrenamiento_cnn_compleja.py`, `entrenamiento_cnn_multisemilla.py`, `resultados_cnn_compleja_multisemilla/`.
 - Resúmenes: `analisis_cnn_compleja/`, `analisis_cnn_riscv/`, `RESULTADOS_2026-11-24.md`.
@@ -72,7 +72,7 @@ Comparación escalar → RVV optimizada VLEN 512: reducción del conteo total de
 
 ## Simulaciones — Emanuel (CachyOS)
 
-**Material ya disponible:** `gemm_bloques_cnn.c`, scripts QEMU y Python, CSV de entrenamiento y contador de instrucciones.
+**Material ya disponible:** `riscv/kernels/gemm_bloques_cnn.c`, scripts QEMU y Python, CSV de entrenamiento y contador de instrucciones.
 
 **Siguientes preguntas:** ¿qué GEMM aparecen en retropropagación?, ¿cuánto trabajo vectorial ejecutan?, ¿cuánto de los conteos QEMU corresponde al kernel y no al arranque?, ¿qué relación válida existe con convergencia/precisión de IA?
 

@@ -26,7 +26,7 @@ EPOCHS = 20
 BATCH_SIZE = 64
 LEARNING_RATE = 0.01
 MODES = ("FP32", "FP16_sim", "INT8_QAT_sim")
-OUTPUT_DIR = Path(__file__).resolve().parent / "resultados_entrenamiento"
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "resultados/entrenamiento"
 
 
 def fake_precision(x: torch.Tensor, mode: str) -> torch.Tensor:

@@ -9,7 +9,7 @@ import csv
 import struct
 import numpy as np
 
-BASE = Path('resultados_backprop')
+BASE = Path('resultados/backprop')
 DEST = BASE / 'archivos_riscv'
 DEST.mkdir(parents=True, exist_ok=True)
 registros = []
@@ -17,7 +17,7 @@ registros = []
 for capa in ('conv2', 'conv3'):
     ruta = BASE / f'{capa}_referencia_fp32.npz'
     if not ruta.exists():
-        raise SystemExit(f'Falta {ruta}. Primero ejecuta: python backprop_gemm_cnn.py')
+        raise SystemExit(f'Falta {ruta}. Primero ejecuta: python experimentos/backprop_gemm_cnn.py')
     with np.load(ruta) as datos:
         x, w, dy = (datos[t] for t in ('x', 'w', 'dy'))
         y, dw, dx = (datos[t] for t in ('y', 'dw', 'dx'))

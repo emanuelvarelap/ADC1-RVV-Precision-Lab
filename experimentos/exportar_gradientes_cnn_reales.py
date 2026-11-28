@@ -27,7 +27,7 @@ SEED = 42
 BATCH = 2
 PASOS = 10
 
-DEST = Path("resultados_backprop/cnn_real_int8")
+DEST = Path("resultados/backprop/cnn_real_int8")
 
 
 def forward_con_capturas(model, imagenes):

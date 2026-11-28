@@ -12,3 +12,25 @@ matmul_rvv_optimized
 matmul_rvv
 matmul_scalar
 datos_fashion_mnist/
+
+# Ejecutables RISC-V generados
+/gemm_backprop_scalar
+/gemm_backprop_rvv
+/gemm_backprop_int8_scalar
+/gemm_backprop_int8_rvv
+/gemm_backprop_scalar_aislado
+/gemm_backprop_rvv_aislado
+/gemm_backprop_int8_scalar_aislado
+/gemm_backprop_int8_rvv_aislado
+
+# Matrices binarias regenerables de retropropagacion
+/resultados_backprop/**/*.bin
+
+# Archivos temporales de Python
+.pytest_cache/
+.ruff_cache/
+
+# Datos regenerables de la estructura organizada
+/resultados/backprop/**/*.bin
+/resultados/backprop/**/*.npz
+/resultados/logs/

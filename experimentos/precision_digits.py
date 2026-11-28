@@ -14,7 +14,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import accuracy_score
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 DATA = load_digits()
 X = (DATA.data / 16.0).astype(np.float32)  # imágenes 8x8 en [0,1]
 y = DATA.target
@@ -86,7 +86,7 @@ for name, func, bytes_per_weight in [
         "max_abs_logit_error_vs_FP32": round(float(np.max(np.abs(logits - logits32))), 6),
     })
 
-out = ROOT / "resultados_precision.csv"
+out = ROOT / "resultados/precision/digits.csv"
 with out.open("w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=list(results[0]))
     writer.writeheader()

@@ -2,7 +2,7 @@ from pathlib import Path
 import csv
 import numpy as np
 
-SALIDA = Path('resultados_backprop')
+SALIDA = Path('resultados/backprop')
 SALIDA.mkdir(exist_ok=True)
 CONFIG = [('conv2', 32, 288, 64, 42), ('conv3', 32, 576, 64, 43)]
 FILAS = []

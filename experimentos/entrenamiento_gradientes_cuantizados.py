@@ -308,7 +308,7 @@ def main():
         "--output",
         type=Path,
         default=Path(
-            "resultados_gradientes_cuantizados"
+            "resultados/gradientes_cuantizados"
         ),
     )
 

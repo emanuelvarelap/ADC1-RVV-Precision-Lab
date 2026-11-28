@@ -15,7 +15,7 @@ import csv
 import struct
 import numpy as np
 
-BASE = Path("resultados_backprop")
+BASE = Path("resultados/backprop")
 SALIDA = BASE / "precision_reducida"
 SALIDA.mkdir(parents=True, exist_ok=True)
 

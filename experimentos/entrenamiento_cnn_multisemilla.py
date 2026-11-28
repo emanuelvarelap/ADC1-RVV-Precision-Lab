@@ -23,7 +23,7 @@ import torch.nn.functional as F
 
 MODES = ("FP32", "FP16_sim", "INT8_QAT_sim")
 DEFAULT_SEEDS = (42, 7, 99, 123, 2026)
-DEFAULT_OUTPUT = Path(__file__).resolve().parent / "resultados_multisemilla"
+DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "resultados/multisemilla"
 
 
 def fake_precision(x: torch.Tensor, mode: str) -> torch.Tensor:

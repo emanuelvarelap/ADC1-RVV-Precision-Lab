@@ -22,7 +22,7 @@ from torch.fx.passes.shape_prop import ShapeProp
 from entrenamiento_cnn_compleja import CNNCompleja
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 MODEL_SOURCE = ROOT / "entrenamiento_cnn_compleja.py"
 
 
@@ -41,7 +41,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--batch", type=int, default=128,
                         help="Tamaño de lote para representar operaciones GEMM (default 128)")
-    parser.add_argument("--output", type=Path, default=ROOT / "analisis_cnn_riscv")
+    parser.add_argument("--output", type=Path, default=ROOT / "resultados/analisis/cnn_riscv")
     args = parser.parse_args()
     if args.batch <= 0:
         parser.error("--batch debe ser positivo")
