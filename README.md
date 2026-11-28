@@ -13,7 +13,6 @@ conteo de instrucciones invitadas para kernels RISC-V escalares y RVV.
 - `resultados/gradientes_multisemilla/`: curvas y resumen de cinco semillas.
 - `resultados/backprop/`: comparaciones de precisión y conteos QEMU.
 - `resultados/analisis/`: análisis derivados de la CNN.
-- `resultados/riscv_legacy/`: conteos y registros de etapas anteriores.
 - `hardware/`: documentación de la Tang Nano 9K; desarrollo FPGA en rama separada.
 - `docs/`: metodología, coordinación e informe técnico histórico.
 - `scripts/`: utilidades adicionales.
@@ -47,4 +46,3 @@ Los entrenamientos con INT8/FP16 son simulaciones; no demuestran
 entrenamiento nativo de precisión reducida en RISC-V. Una futura unidad
 MAC INT8 en FPGA no equivale a una implementación RVV estándar.
 
-Para contexto y resultados históricos: `docs/README_TECNICO_ANTERIOR.md`.
