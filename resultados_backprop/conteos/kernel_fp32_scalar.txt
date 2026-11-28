@@ -1,0 +1,20 @@
+[kernel v4] Instrumentando 0x10aa2 - 0x10b40
+modo=scalar GEMM=(288x32)@(32x64) MAC=589824
+checksum=3.942773992362504 error_max_vs_numpy=1.117587089538574e-08 rmse_vs_numpy=5.695852249587463e-10
+diferencias_exactas_vs_numpy=1768/18432 fuera_tolerancia=0 no_finitos=0
+
+=== CONTEO KERNEL AISLADO V4 ===
+Rango PC: 0x10aa2 - 0x10b40 (exclusivo)
+Instrucciones kernel: 4205120
+vsetvl*:  0
+vle8.v:   0
+vle32.v:  0
+vse32.v:  0
+vsext.*:  0
+vwmacc.*: 0
+vfmacc.*: 0
+Eventos lectura kernel: 1188871
+Eventos escritura kernel: 589831
+No incluye codigo fuera del rango PC.
+No mide ciclos ni energia.
+================================

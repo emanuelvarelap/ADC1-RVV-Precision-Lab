@@ -1,0 +1,25 @@
+[kernel v4] Instrumentando 0x10b30 - 0x10be6
+=== GEMM INT8 RISC-V ESCALAR ===
+GEMM=(288x32)@(32x64)
+MAC=589824
+Escalas: A=0.00172799791 B=0.0013013772
+checksum_INT32=1762154
+diferencias_INT32=0/18432
+error_max_vs_FP32=7.612491027e-04
+error_rel_L2_vs_FP32=1.253973%
+
+=== CONTEO KERNEL AISLADO V4 ===
+Rango PC: 0x10b30 - 0x10be6 (exclusivo)
+Instrucciones kernel: 4795235
+vsetvl*:  0
+vle8.v:   0
+vle32.v:  0
+vse32.v:  0
+vsext.*:  0
+vwmacc.*: 0
+vfmacc.*: 0
+Eventos lectura kernel: 1188872
+Eventos escritura kernel: 589832
+No incluye codigo fuera del rango PC.
+No mide ciclos ni energia.
+================================

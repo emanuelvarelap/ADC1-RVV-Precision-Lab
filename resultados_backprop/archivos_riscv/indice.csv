@@ -1,0 +1,7 @@
+capa,operacion,M,K,N,MAC,archivo
+conv2,forward,32,288,64,589824,resultados_backprop/archivos_riscv/conv2_forward.bin
+conv2,grad_pesos_dW,288,32,64,589824,resultados_backprop/archivos_riscv/conv2_grad_pesos_dW.bin
+conv2,grad_activaciones_dX,32,64,288,589824,resultados_backprop/archivos_riscv/conv2_grad_activaciones_dX.bin
+conv3,forward,32,576,64,1179648,resultados_backprop/archivos_riscv/conv3_forward.bin
+conv3,grad_pesos_dW,576,32,64,1179648,resultados_backprop/archivos_riscv/conv3_grad_pesos_dW.bin
+conv3,grad_activaciones_dX,32,64,576,1179648,resultados_backprop/archivos_riscv/conv3_grad_activaciones_dX.bin

@@ -1,0 +1,20 @@
+[kernel v4] Instrumentando 0x10cce - 0x10d81
+modo=optimized GEMM=(288x32)@(32x64) MAC=589824
+checksum=3.942773992362504 error_max_vs_numpy=1.117587089538574e-08 rmse_vs_numpy=5.695852249587463e-10
+diferencias_exactas_vs_numpy=1768/18432 fuera_tolerancia=0 no_finitos=0
+
+=== CONTEO KERNEL AISLADO V4 ===
+Rango PC: 0x10cce - 0x10d81 (exclusivo)
+Instrucciones kernel: 471778
+vsetvl*:  2304
+vle8.v:   0
+vle32.v:  76032
+vse32.v:  2304
+vsext.*:  0
+vwmacc.*: 0
+vfmacc.*: 73728
+Eventos lectura kernel: 681991
+Eventos escritura kernel: 18439
+No incluye codigo fuera del rango PC.
+No mide ciclos ni energia.
+================================
