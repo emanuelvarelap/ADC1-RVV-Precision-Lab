@@ -1,0 +1,43 @@
+{
+  "M": 4,
+  "K": 16,
+  "N": 4,
+  "tipo_operandos": "INT8 con signo",
+  "tipo_acumulador": "INT32 con signo",
+  "orden": "row-major",
+  "escala_A": 0.004603412002325058,
+  "escala_B": 6.601823406526819e-05,
+  "origen": "Submatriz INT8 de Conv3 dW (Fashion-MNIST)",
+  "indices_seleccionados": {
+    "filas": [
+      274,
+      275,
+      277,
+      278
+    ],
+    "indices_K": [
+      77,
+      78,
+      101,
+      103,
+      105,
+      107,
+      110,
+      119,
+      122,
+      152,
+      241,
+      248,
+      267,
+      269,
+      276,
+      283
+    ],
+    "columnas": [
+      15,
+      37,
+      46,
+      48
+    ]
+  }
+}

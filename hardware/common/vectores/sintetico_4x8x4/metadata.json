@@ -1,0 +1,12 @@
+{
+  "M": 4,
+  "K": 8,
+  "N": 4,
+  "tipo_operandos": "INT8 con signo",
+  "tipo_acumulador": "INT32 con signo",
+  "orden": "row-major",
+  "escala_A": 0.015625,
+  "escala_B": 0.0078125,
+  "origen": "Datos sinteticos deterministas",
+  "indices_seleccionados": null
+}
