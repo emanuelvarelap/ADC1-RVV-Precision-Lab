@@ -1,6 +1,6 @@
 # Investigación física — Tang Nano 9K
 
-**Estado:** preparación técnica e investigación; no hay un procesador ni un acelerador de este proyecto implementado y validado todavía.
+**Estado:** prueba de humo RV32I, suma escalar, GEMM escalar 2x2/4x4 y GEMM 4x4 acelerado confirmados físicamente. El MAC4 personalizado (no RVV) dio 3289 ciclos en tres ejecuciones, frente a los 11833 del GEMM escalar. Su reporte Gowin muestra 2 DSP, 10% de registros y Fmax 50.913 MHz sin violaciones STA.
 
 **Plataforma elegida:** Sipeed Tang Nano 9K, FPGA Gowin GW1NR-LV9QN88PC6/I5. No es una placa Xilinx. **Vivado no implementa ni programa directamente este dispositivo.**
 
@@ -29,9 +29,9 @@
 
 **A — Entorno:** identificar la placa y el dispositivo, instalar Gowin, verificar programador, crear una prueba mínima de E/S y registrar evidencia.
 
-**B — Alternativas de RV32I:** estudiar el procesador del taller y opciones abiertas como PicoRV32; documentar recursos, ROM/RAM, UART, forma de cargar programas y medición de ciclos.
+**B — RV32I:** prueba de humo, suma escalar de 32 elementos (1218 ciclos), GEMM 2x2 (1541 ciclos) y GEMM 4x4 escalar (11833 ciclos) medidos físicamente, cada benchmark repetido tres veces. Ya se guardaron reportes de temporización y recursos en la bitácora.
 
-**C — Viabilidad:** proponer un experimento de matrices pequeñas que pueda medirse físicamente; comparar soluciones escalares y aceleradas únicamente si el hardware es verificable.
+**C — Aceleración:** se implementó en el SoC un MAC4 memory-mapped que calcula el producto punto de cuatro pares signed INT8 y acumula en INT32. El GEMM 4x4 acelerado dio 3289 ciclos en simulación y en tres ejecuciones físicas, frente a 11833 del baseline escalar; la medición incluye packing y transacciones MMIO. El reporte Gowin indica 2 DSP, Logic 22%, registros 10% y Fmax 50.913 MHz sin violaciones setup/hold. El reporte presenta discrepancias internas en las cifras de LUT/Logic, anotadas en `BITACORA.md`. Este periférico es personalizado y no es una implementación de RVV.
 
 **D — Validación:** entregar resultados, archivos fuente pertinentes, reporte de uso de FPGA y metodología reproducible.
 

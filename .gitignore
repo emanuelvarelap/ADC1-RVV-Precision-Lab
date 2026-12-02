@@ -57,6 +57,9 @@ datos_fashion_mnist/
 /resultados/riscv_legacy/
 /resultados/backprop/conteos/*.txt
 
+# Simulacion HDL local
+/hardware/tang_nano_9k/rv32i/build/
+
 # Evidencias principales que si versionamos
 !/resultados/backprop/conteos/kernel_fp32_scalar.txt
 !/resultados/backprop/conteos/kernel_fp32_rvv.txt
